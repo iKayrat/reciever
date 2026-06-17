@@ -8,7 +8,7 @@ import serial.tools.list_ports
 # Configuration
 # WARNING: If text is corrupted, try changing this speed to 9600 or matching your hardware!
 BAUD_RATE = 115200
-DB_FILE = "/home/abc/clicks.db"  # Absolute path to prevent "unable to open" errors
+DB_FILE = "/home/abc/db/app.db"  # Absolute path to prevent "unable to open" errors
 
 
 def init_simple_database():
