@@ -20,7 +20,7 @@ def init_simple_database():
             CREATE TABLE IF NOT EXISTS clicks (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 button_id INTEGER NOT NULL,
-                timestamp TEXT NOT NULL
+                timestamp TIMESTAMP DEFAULT (datetime('now'))
             )
         """
         )
@@ -29,14 +29,13 @@ def init_simple_database():
 
 def save_click(button_id):
     """Inserts the ID and timestamp, creating the table if it was deleted."""
-    current_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    
     try:
         with sqlite3.connect(DB_FILE) as conn:
             cursor = conn.cursor()
             cursor.execute(
                 "INSERT INTO clicks (button_id, timestamp) VALUES (?, ?)",
-                (button_id, current_time),
-            )
+                (button_id)
             conn.commit()
         print(f" -> Saved! (ID: {button_id} at {current_time})")
     except sqlite3.OperationalError:
