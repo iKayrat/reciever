@@ -1,4 +1,3 @@
-import datetime
 import re
 import sqlite3
 import sys
@@ -28,16 +27,16 @@ def init_simple_database():
 
 
 def save_click(button_id):
-    """Inserts the ID and timestamp, creating the table if it was deleted."""
-    
+    """Inserts the ID, creating the table if it was deleted."""
     try:
         with sqlite3.connect(DB_FILE) as conn:
             cursor = conn.cursor()
             cursor.execute(
-                "INSERT INTO clicks (button_id, timestamp) VALUES (?, ?)",
-                (button_id)
+                "INSERT INTO clicks (button_id) VALUES (?)",
+                (button_id,)
+            )
             conn.commit()
-        print(f" -> Saved! (ID: {button_id} at {current_time})")
+        print(f" -> Saved! (ID: {button_id})")
     except sqlite3.OperationalError:
         # If the table somehow disappeared, recreate it and try once more
         init_simple_database()
